@@ -1,0 +1,13 @@
+{
+  "name": "fine-management-monorepo",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/portal install",
+    "dev": "trap 'kill 0' INT TERM EXIT; npm run dev:api & npm run dev:portal & wait",
+    "dev:api": "npm --prefix apps/api run start",
+    "dev:portal": "npm --prefix apps/portal run dev",
+    "build:portal": "npm --prefix apps/portal run build",
+    "preview:portal": "npm --prefix apps/portal run preview",
+    "lint:portal": "npm --prefix apps/portal run lint"
+  }
+}
